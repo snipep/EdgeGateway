@@ -1,0 +1,36 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "modules", "modules", "{CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTHubModule", "modules\IoTHubModule\IoTHubModule.csproj", "{B100B9E4-E01C-008E-FE97-9A76934C609E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTHubModule.Tests", "modules\IoTHubModule.Tests\IoTHubModule.Tests.csproj", "{77A6C1E2-D410-42A6-8A17-B851394650C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B100B9E4-E01C-008E-FE97-9A76934C609E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B100B9E4-E01C-008E-FE97-9A76934C609E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B100B9E4-E01C-008E-FE97-9A76934C609E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B100B9E4-E01C-008E-FE97-9A76934C609E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77A6C1E2-D410-42A6-8A17-B851394650C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77A6C1E2-D410-42A6-8A17-B851394650C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77A6C1E2-D410-42A6-8A17-B851394650C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77A6C1E2-D410-42A6-8A17-B851394650C8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B100B9E4-E01C-008E-FE97-9A76934C609E} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
+		{77A6C1E2-D410-42A6-8A17-B851394650C8} = {CA253913-39DE-BFD0-C9A3-4B7EC6FBDF17}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {99BFC146-1554-495E-A79E-06625DDD2222}
+	EndGlobalSection
+EndGlobal

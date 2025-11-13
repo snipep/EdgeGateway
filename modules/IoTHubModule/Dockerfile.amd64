@@ -1,0 +1,28 @@
+# Stage 1: The Build Stage
+# Uses the .NET 8 SDK image, which contains all the tools needed to build the application.
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# Copy the project file first and restore dependencies.
+# This takes advantage of Docker's layer caching. If the dependencies haven't changed,
+# Docker will reuse this layer, speeding up subsequent builds.
+COPY ["modules/IoTHubModule/IoTHubModule.csproj", "modules/IoTHubModule/"]
+RUN dotnet restore "modules/IoTHubModule/IoTHubModule.csproj"
+
+# Copy the rest of the source code for the project.
+COPY . .
+WORKDIR "/src/modules/IoTHubModule"
+
+# Publish the application, creating a release build in the /app/publish directory.
+RUN dotnet publish "IoTHubModule.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Stage 2: The Final Runtime Stage
+# Uses the much smaller .NET 8 runtime image, which is optimized for running the application.
+FROM mcr.microsoft.com/dotnet/runtime:8.0
+WORKDIR /app
+
+# Copy the published output from the build stage into the final image.
+COPY --from=build /app/publish .
+
+# Set the entrypoint for the container. This is the command that will run when the container starts.
+ENTRYPOINT ["dotnet", "IoTHubModule.dll"]
