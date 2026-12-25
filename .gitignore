@@ -1,3 +1,9 @@
 config/
 .env
-.fake
+
+# Build output
+[Bb]in/
+[Oo]bj/
+.vscode/dryrun.log
+
+.DS_Store
